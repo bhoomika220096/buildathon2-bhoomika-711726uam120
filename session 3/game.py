@@ -5,12 +5,11 @@ import pygame
 pygame.init()
 WIDTH, HEIGHT = 800, 600
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Catch the Ball")
+pygame.display.set_caption("Catch the Mangoes")
 clock = pygame.time.Clock()
 
-paddle = pygame.Rect(350, 550, 100, 20)
-ball = pygame.Rect(random.randint(0, WIDTH - 30), 0, 30, 30)
-ball_speed = 5
+paddle = pygame.Rect(330, 540, 140, 28)   # wider, taller brown basket
+ball = pygame.Rect(random.randint(0, WIDTH - 35), 0, 35, 42)   # oval mango shape
 
 score = 0
 missed = 0
@@ -43,11 +42,10 @@ while running:
         ball.topleft = (random.randint(0, WIDTH - 30), 0)
 
     # DRAW
-    screen.fill((20, 20, 35))
-    pygame.draw.rect(screen, (0, 200, 255), paddle, border_radius=6)
-    pygame.draw.ellipse(screen, (255, 200, 0), ball)
-    screen.blit(font.render(f"Score: {score}   Missed: {missed}", True, (255, 255, 255)), (10, 10))
-    pygame.display.flip()
+        screen.fill((135, 206, 235))   # sky blue background
+    pygame.draw.rect(screen, (150, 90, 40), paddle, border_radius=10)   # brown basket
+    pygame.draw.ellipse(screen, (255, 185, 0), ball)   # golden mango
+    screen.blit(font.render(f"Score: {score}   Missed: {missed}", True, (20, 20, 20)), (10, 10))
     clock.tick(60)
 
 pygame.quit()
