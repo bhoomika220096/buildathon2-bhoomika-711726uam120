@@ -10,7 +10,7 @@ clock = pygame.time.Clock()
 
 paddle = pygame.Rect(330, 540, 140, 28)   # wider, taller brown basket
 ball = pygame.Rect(random.randint(0, WIDTH - 35), 0, 35, 42)   # oval mango shape
-
+ball_speed = 5
 score = 0
 missed = 0
 font = pygame.font.SysFont(None, 40)
@@ -42,10 +42,11 @@ while running:
         ball.topleft = (random.randint(0, WIDTH - 30), 0)
 
     # DRAW
-        screen.fill((135, 206, 235))   # sky blue background
+    screen.fill((135, 206, 235))   # sky blue background
     pygame.draw.rect(screen, (150, 90, 40), paddle, border_radius=10)   # brown basket
     pygame.draw.ellipse(screen, (255, 185, 0), ball)   # golden mango
     screen.blit(font.render(f"Score: {score}   Missed: {missed}", True, (20, 20, 20)), (10, 10))
+    pygame.display.flip()
     clock.tick(60)
 
 pygame.quit()
